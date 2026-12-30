@@ -1,7 +1,14 @@
-"use client";
+import type { Metadata } from "next";
 import Backbutton from "@/components/UI/back";
 import Link from "next/link";
 import React from "react";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Het Gajera is a software engineer with a passion for front-end web development, building intuitive and visually striking user interfaces.",
+  alternates: { canonical: "/about" },
+};
 
 export default function Page() {
   return (
