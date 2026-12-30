@@ -12,13 +12,17 @@ export default function page() {
     const message = (form.elements.namedItem("message") as HTMLTextAreaElement)
       ?.value;
 
+    const website = (form.elements.namedItem("website") as HTMLInputElement)
+      ?.value;
+
     const data = {
       name,
       email,
       message,
+      website,
     };
 
-    const response = await fetch("/api/route", {
+    const response = await fetch("/api/contact", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -56,6 +60,15 @@ export default function page() {
                 onSubmit={handleSubmit}
                 className="grid col-span-4 grid-cols-1 md:grid-cols-4"
               >
+                {/* Honeypot: hidden from users, bots fill it in */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute left-[-9999px] h-0 w-0 opacity-0"
+                />
                 <div className="grid md:col-span-3 md:grid-cols-3 px-6 py-12 md:px-0 md:py-0">
                   <div className="col-span-1 place-content-center pb-8 md:mx-8">
                     <input
