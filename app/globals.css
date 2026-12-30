@@ -45,3 +45,13 @@
   -webkit-text-stroke-width: 1px;
   -webkit-text-stroke-color: var(--stroke-color);
 }
+
+/* Home navigation size: the width-based size (--nav-size, set per breakpoint
+   in components/Navigation.tsx) is capped so the four lines always fit in the
+   height left over after the header and footer (~24rem of chrome), so the
+   home page doesn't scroll on short windows. Never below 1.75rem. */
+.nav-list {
+  --nav-fit: calc((100dvh - 24rem) / 4);
+  font-size: max(1.75rem, min(var(--nav-size), var(--nav-fit)));
+  line-height: 1;
+}

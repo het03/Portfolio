@@ -64,9 +64,9 @@ export default function ContactPage() {
   const sending = status.type === "sending";
 
   return (
-    <div>
+    <div className="min-h-dvh flex flex-col">
       <BackButton />
-      <div className="flex flex-col items-center justify-center min-h-screen w-full">
+      <div className="flex-1 flex flex-col items-center justify-center w-full">
         <div className="grid w-full border-y-2 border-primary">
           {/* Upper Section with Fixed Height */}
           <div className="grid grid-cols-3 w-full h-28 md:h-64 border-b-2 border-primary">
@@ -163,13 +163,16 @@ export default function ContactPage() {
                 </div>
               </form>
             </div>
-            {/* Always rendered so screen readers announce changes to it */}
+            {/* Always rendered (so screen readers announce changes to it), but
+                it only takes up space while there is a message to show. */}
             <p
               role="status"
               aria-live="polite"
-              className={`px-6 py-3 min-h-12 text-center text-xs md:text-base font-normal ${
-                status.type === "error" ? "text-red-500" : "text-mixed"
-              }`}
+              className={`px-6 text-center text-xs md:text-base font-normal ${
+                status.type === "success" || status.type === "error"
+                  ? "py-3"
+                  : ""
+              } ${status.type === "error" ? "text-red-500" : "text-mixed"}`}
             >
               {status.type === "success" || status.type === "error"
                 ? status.message

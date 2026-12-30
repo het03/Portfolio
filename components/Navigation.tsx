@@ -27,7 +27,7 @@ export default function Navigation() {
       className="flex flex-grow items-center justify-center md:justify-center lg:justify-end xl:justify-end font-black overflow-visible"
     >
       <ul
-        className={`md:mr-0 text-4xl items-center md:text-6xl lg:text-6xl lg:mr-14 xl:text-7xl xl:mr-28 2xl:text-8xl flex flex-col md:items-center lg:items-end xl:items-end list-none ${
+        className={`nav-list [--nav-size:2.25rem] md:[--nav-size:3.75rem] xl:[--nav-size:4.5rem] 2xl:[--nav-size:6rem] md:mr-0 items-center lg:mr-14 xl:mr-28 flex flex-col md:items-center lg:items-end xl:items-end list-none ${
           hoveredIndex !== null ? "parent-hover" : ""
         }`}
       >

@@ -48,16 +48,16 @@ export default function Page() {
   }, []);
 
   return (
-    <div>
+    <div className="min-h-dvh flex flex-col">
       <BackButton />
       <h1 className="sr-only">Works</h1>
       <AnimatePresence>
         {showContent && (
-          <div className="min-h-screen flex items-center justify-center">
+          <div className="flex-1 flex items-center justify-center">
             {projects.map((project) => (
               <div
                 key={project.link}
-                className="px-2 md:px-6 xl:px-10 min-h-screen flex flex-col items-center justify-center gap-5 md:gap-10"
+                className="px-2 md:px-6 xl:px-10 flex flex-col items-center justify-center gap-5 md:gap-10"
               >
                 <motion.div
                   animate={{

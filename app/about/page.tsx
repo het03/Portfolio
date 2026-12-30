@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-dvh flex flex-col">
       <BackButton />
       <div className="flex-grow flex flex-col justify-center items-center px-6 md:px-16 lg:px-32 xl:px-64 2xl:px-72">
         <h1 className="w-full text-center text-2xl md:text-4xl py-6 md:py-8 2xl:text-5xl 2xl:py-10">
