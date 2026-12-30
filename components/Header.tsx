@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import ThemeSwitcher from "./UI/theme-switcher";
 
@@ -37,13 +38,13 @@ export default function Header() {
             -webkit-text-stroke: 0.4px var(--stroke-color);
           }
         `}</style>
-        <a
+        <Link
           href="/"
           className="text-3xl md:text-4xl lg:text-5xl xl:text-5xl hover:text-transparent transition duration-200 w-fit font-black stroke"
         >
           <div>{dynamicData.name.split(" ")[0]}</div>
           <div>{dynamicData.name.split(" ")[1]}</div>
-        </a>
+        </Link>
         <div className="pt-1 md:pt-2 font-normal text-xs md:text-xs lg:text-sm text-mixed">
           {dynamicData.title}
         </div>
