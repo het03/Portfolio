@@ -5,6 +5,7 @@ import { ThemeProvider } from "next-themes";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/react";
 import { siteConfig } from "@/lib/site";
+import MotionProvider from "@/components/UI/motion-provider";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -98,7 +99,7 @@ export default function RootLayout({
           enableSystem={false}
           themes={["light", "dark"]}
         >
-          {children}
+          <MotionProvider>{children}</MotionProvider>
         </ThemeProvider>
         <SpeedInsights />
         <Analytics />

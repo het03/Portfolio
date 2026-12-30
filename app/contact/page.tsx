@@ -1,42 +1,67 @@
 "use client";
 import Backbutton from "@/components/UI/back";
-import React from "react";
+import React, { useState } from "react";
 
-export default function page() {
+type Status =
+  | { type: "idle" }
+  | { type: "sending" }
+  | { type: "success" | "error"; message: string };
+
+// Underline-only fields: on focus the underline gets thicker and brighter
+// (keyboard and mouse), so the focused field is always visible.
+const fieldClass =
+  "w-full bg-transparent border-b-2 border-primary focus:outline-none focus:border-foreground focus:shadow-[0_2px_0_0_hsl(var(--foreground))] h-auto text-xs md:text-base";
+
+export default function ContactPage() {
+  const [status, setStatus] = useState<Status>({ type: "idle" });
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status.type === "sending") return;
 
     const form = event.currentTarget;
-    const name = (form.elements.namedItem("name") as HTMLInputElement)?.value;
-    const email = (form.elements.namedItem("email") as HTMLInputElement)?.value;
-    const message = (form.elements.namedItem("message") as HTMLTextAreaElement)
-      ?.value;
+    const data = Object.fromEntries(new FormData(form));
 
-    const website = (form.elements.namedItem("website") as HTMLInputElement)
-      ?.value;
+    setStatus({ type: "sending" });
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
 
-    const data = {
-      name,
-      email,
-      message,
-      website,
-    };
-
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
-
-    if (response.ok) {
-      alert("Message sent!");
-      form.reset();
-    } else {
-      alert("Message failed to send!");
+      if (response.ok) {
+        form.reset();
+        form.querySelector("textarea")?.style.removeProperty("height");
+        setStatus({
+          type: "success",
+          message: "Message sent. Thanks, I'll get back to you soon.",
+        });
+      } else if (response.status === 429) {
+        setStatus({
+          type: "error",
+          message: "Too many messages. Please try again in a few minutes.",
+        });
+      } else if (response.status === 400) {
+        setStatus({
+          type: "error",
+          message: "Please check your details and try again.",
+        });
+      } else {
+        setStatus({
+          type: "error",
+          message: "Message failed to send. Please try again later.",
+        });
+      }
+    } catch {
+      setStatus({
+        type: "error",
+        message: "Network error. Please check your connection and try again.",
+      });
     }
   }
+
+  const sending = status.type === "sending";
 
   return (
     <div>
@@ -45,12 +70,13 @@ export default function page() {
         <div className="grid w-full border-y-2 border-primary">
           {/* Upper Section with Fixed Height */}
           <div className="grid grid-cols-3 w-full h-28 md:h-64 border-b-2 border-primary">
-            {" "}
-            {/* Adjust the height here */}
-            <div className="col-span-1 antialiased border-r-2 border-primary bg-[length:4.9rem_4.9rem] md:bg-[length:8.9rem_8.9rem] dark:bg-[linear-gradient(-45deg,_white_25%,_transparent_25%,_transparent_50%,_white_50%,_white_75%,_transparent_75%,_transparent)] bg-[linear-gradient(-45deg,_black_25%,_transparent_25%,_transparent_50%,_black_50%,_black_75%,_transparent_75%,_transparent)] h-full"></div>
-            <div className="col-span-2 flex items-center justify-center h-full font-black md:text-3xl xl:text-6xl">
+            <div
+              aria-hidden="true"
+              className="col-span-1 antialiased border-r-2 border-primary bg-[length:4.9rem_4.9rem] md:bg-[length:8.9rem_8.9rem] dark:bg-[linear-gradient(-45deg,_white_25%,_transparent_25%,_transparent_50%,_white_50%,_white_75%,_transparent_75%,_transparent)] bg-[linear-gradient(-45deg,_black_25%,_transparent_25%,_transparent_50%,_black_50%,_black_75%,_transparent_75%,_transparent)] h-full"
+            ></div>
+            <h1 className="col-span-2 flex items-center justify-center h-full font-black md:text-3xl xl:text-6xl">
               CONTACT
-            </div>
+            </h1>
           </div>
 
           {/* Lower Section with Flex Grow */}
@@ -71,32 +97,41 @@ export default function page() {
                 />
                 <div className="grid md:col-span-3 md:grid-cols-3 px-6 py-12 md:px-0 md:py-0">
                   <div className="col-span-1 place-content-center pb-8 md:mx-8">
+                    <label htmlFor="name" className="sr-only">
+                      Name
+                    </label>
                     <input
                       placeholder="NAME"
                       type="text"
                       id="name"
                       name="name"
-                      autoComplete="off"
-                      minLength={3}
+                      autoComplete="name"
+                      minLength={2}
                       maxLength={150}
                       required
-                      className="w-full bg-transparent border-b-2 border-primary focus:outline-none focus:border-transparent h-auto text-xs md:text-base"
+                      className={fieldClass}
                     />
                   </div>
                   <div className="col-span-1 place-content-center pb-8 md:mx-8">
+                    <label htmlFor="email" className="sr-only">
+                      Email
+                    </label>
                     <input
                       placeholder="EMAIL"
-                      type="text"
+                      type="email"
                       id="email"
                       name="email"
-                      autoComplete="on"
+                      autoComplete="email"
                       minLength={5}
                       maxLength={150}
                       required
-                      className="w-full bg-transparent border-b-2 border-primary focus:outline-none focus:border-transparent h-auto text-xs md:text-base"
+                      className={fieldClass}
                     />
                   </div>
                   <div className="col-span-1 place-content-center pb-8 md:mx-8">
+                    <label htmlFor="message" className="sr-only">
+                      Message
+                    </label>
                     <textarea
                       placeholder="MESSAGE"
                       name="message"
@@ -110,23 +145,36 @@ export default function page() {
                         e.currentTarget.style.height = "auto";
                         e.currentTarget.style.height = `${Math.min(
                           e.currentTarget.scrollHeight,
-                          74
+                          160
                         )}px`;
                       }}
-                      className="w-full bg-transparent border-b-2 border-primary focus:outline-none focus:border-transparent resize-none overflow-hidden h-auto pt-2 lg:pt-1.5 text-xs md:text-base"
+                      className={`${fieldClass} resize-none overflow-y-auto pt-2 lg:pt-1.5`}
                     />
                   </div>
                 </div>
                 <div className="col-span-1">
                   <button
                     type="submit"
-                    className="w-full bg-foreground hover:bg-mixed active:bg-background active:text-foreground text-background font-bold transition-colors duration-300 ease-in-out border-l-2 border-primary text-2xl xl:text-6xl md:text-3xl h-28 md:h-full"
+                    disabled={sending}
+                    className="w-full bg-foreground hover:bg-mixed active:bg-background active:text-foreground text-background font-bold transition-colors duration-300 ease-in-out border-l-2 border-primary text-2xl xl:text-6xl md:text-3xl h-28 md:h-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-background disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    SEND
+                    {sending ? "SENDING…" : "SEND"}
                   </button>
                 </div>
               </form>
             </div>
+            {/* Always rendered so screen readers announce changes to it */}
+            <p
+              role="status"
+              aria-live="polite"
+              className={`px-6 py-3 min-h-12 text-center text-xs md:text-base font-normal ${
+                status.type === "error" ? "text-red-500" : "text-mixed"
+              }`}
+            >
+              {status.type === "success" || status.type === "error"
+                ? status.message
+                : ""}
+            </p>
           </div>
         </div>
       </div>

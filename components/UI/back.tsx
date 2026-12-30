@@ -20,13 +20,17 @@ export default function Backbutton() {
   }, []);
   return (
     <header className="p-4 flex-shrink-0 flex justify-between bg-transparent backdrop-blur-md">
-      <Link href="/">
-        <ChevronLeft className="w-8 h-8 hover:text-mixed" />
+      <Link href="/" aria-label="Back to home">
+        <ChevronLeft className="w-8 h-8 hover:text-mixed" aria-hidden="true" />
       </Link>
       <div className="flex items-center justify-center gap-8">
         {isResumePage && (
-          <a href="/pdfs/Myres.pdf" download="Het-Gajera-Resume.pdf">
-            <Download />
+          <a
+            href="/pdfs/Myres.pdf"
+            download="Het-Gajera-Resume.pdf"
+            aria-label="Download resume (PDF)"
+          >
+            <Download aria-hidden="true" />
           </a>
         )}
         <ThemeSwitcher />

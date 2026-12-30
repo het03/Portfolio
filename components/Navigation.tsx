@@ -18,7 +18,8 @@ export default function Navigation() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <motion.div
+    <motion.nav
+      aria-label="Main"
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ duration: 0.7 }}
@@ -50,6 +51,8 @@ export default function Navigation() {
             }`}
             onMouseEnter={() => setHoveredIndex(index)}
             onMouseLeave={() => setHoveredIndex(null)}
+            onFocus={() => setHoveredIndex(index)}
+            onBlur={() => setHoveredIndex(null)}
           >
             <Link
               href={item.href}
@@ -60,6 +63,6 @@ export default function Navigation() {
           </li>
         ))}
       </ul>
-    </motion.div>
+    </motion.nav>
   );
 }

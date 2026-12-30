@@ -10,11 +10,13 @@ const ThemeSwitcher: React.FC = () => {
   // (the `dark` class on <html>) pick one. This avoids a hydration mismatch.
   return (
     <button
+      type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      aria-label="Toggle light/dark theme"
       className="p-1"
     >
-      <Moon className="hidden dark:block w-6 h-6" />
-      <Sun className="block dark:hidden w-6 h-6" />
+      <Moon className="hidden dark:block w-6 h-6" aria-hidden="true" />
+      <Sun className="block dark:hidden w-6 h-6" aria-hidden="true" />
     </button>
   );
 };

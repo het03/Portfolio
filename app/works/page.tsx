@@ -50,12 +50,13 @@ export default function Page() {
   return (
     <div>
       <Backbutton />
+      <h1 className="sr-only">Works</h1>
       <AnimatePresence>
         {showContent && (
           <div className="min-h-screen flex items-center justify-center">
-            {projects.map((project, index) => (
+            {projects.map((project) => (
               <div
-                key={index}
+                key={project.link}
                 className="px-2 md:px-6 xl:px-10 min-h-screen flex flex-col items-center justify-center gap-5 md:gap-10"
               >
                 <motion.div
@@ -72,12 +73,22 @@ export default function Page() {
                     scale: 1.1,
                   }}
                 >
-                  <Link href={project.link} target="_blank">
+                  {/* The title is split into one element per letter for the
+                      animation, so give screen readers the whole word instead. */}
+                  <Link
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title}, ${project.year} (opens on GitHub in a new tab)`}
+                  >
                     <div className="text-center flex flex-col">
                       <div className="text-xs lg:text-base font-normal mb-2 lg:mb-3 xl:mb-4">
                         <span>{project.year}</span>
                       </div>
-                      <div className="flex flex-col items-center justify-center font-black text-2xl md:text-4xl xl:text-5xl gap-0.5 md:gap-2">
+                      <div
+                        aria-hidden="true"
+                        className="flex flex-col items-center justify-center font-black text-2xl md:text-4xl xl:text-5xl gap-0.5 md:gap-2"
+                      >
                         {Array.from(project.title).map((char, charIndex) => (
                           <motion.div
                             key={char + "-" + charIndex}
@@ -93,7 +104,10 @@ export default function Page() {
                     </div>
                   </Link>
                 </motion.div>
-                <div className="w-14 lg:w-20 h-1 rounded-full bg-foreground blur-md" />
+                <div
+                  aria-hidden="true"
+                  className="w-14 lg:w-20 h-1 rounded-full bg-foreground blur-md"
+                />
               </div>
             ))}
           </div>

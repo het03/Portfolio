@@ -45,6 +45,7 @@ export default function PdfPage() {
   return (
     <div>
       <Backbutton />
+      <h1 className="sr-only">Resume</h1>
       <div ref={containerRef} className="w-full px-2 pb-8 md:px-6">
         <Document
           file={RESUME_URL}
