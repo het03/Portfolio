@@ -1,5 +1,5 @@
 "use client";
-import Backbutton from "@/components/UI/back";
+import BackButton from "@/components/UI/back-button";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
@@ -49,7 +49,7 @@ export default function Page() {
 
   return (
     <div>
-      <Backbutton />
+      <BackButton />
       <h1 className="sr-only">Works</h1>
       <AnimatePresence>
         {showContent && (

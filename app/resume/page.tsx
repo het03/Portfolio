@@ -1,5 +1,5 @@
 "use client";
-import Backbutton from "@/components/UI/back";
+import BackButton from "@/components/UI/back-button";
 import React, { useEffect, useRef, useState } from "react";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import "react-pdf/dist/esm/Page/TextLayer.css";
@@ -44,7 +44,7 @@ export default function PdfPage() {
 
   return (
     <div>
-      <Backbutton />
+      <BackButton />
       <h1 className="sr-only">Resume</h1>
       <div ref={containerRef} className="w-full px-2 pb-8 md:px-6">
         <Document

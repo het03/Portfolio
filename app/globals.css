@@ -26,3 +26,22 @@
     transition: background-color 0.5s ease, color 0.5s ease;
   }
 }
+
+/* Header logo: outline-only text on hover */
+.stroke:hover {
+  color: transparent;
+  -webkit-text-stroke: 0.4px var(--stroke-color);
+}
+
+/* Home navigation: while one item is hovered/focused, the others turn into
+   outlined text. State classes are set in components/Navigation.tsx. */
+.nav-item {
+  transition: transform 0.4s cubic-bezier(0.075, 0.82, 0.165, 1),
+    color 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.parent-hover .nav-item:not(.hovered) {
+  color: transparent;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: var(--stroke-color);
+}

@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -32,12 +33,6 @@ export default function Header() {
       className="flex flex-row justify-between p-2 md:p-4"
     >
       <div>
-        <style jsx>{`
-          .stroke:hover {
-            color: transparent;
-            -webkit-text-stroke: 0.4px var(--stroke-color);
-          }
-        `}</style>
         <Link
           href="/"
           className="text-3xl md:text-4xl lg:text-5xl xl:text-5xl hover:text-transparent transition duration-200 w-fit font-black stroke"

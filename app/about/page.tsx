@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Backbutton from "@/components/UI/back";
+import BackButton from "@/components/UI/back-button";
 import Link from "next/link";
 import React from "react";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="min-h-screen flex flex-col">
-      <Backbutton />
+      <BackButton />
       <div className="flex-grow flex flex-col justify-center items-center px-6 md:px-16 lg:px-32 xl:px-64 2xl:px-72">
         <h1 className="w-full text-center text-2xl md:text-4xl py-6 md:py-8 2xl:text-5xl 2xl:py-10">
           I&apos;m{" "}

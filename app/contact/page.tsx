@@ -1,5 +1,5 @@
 "use client";
-import Backbutton from "@/components/UI/back";
+import BackButton from "@/components/UI/back-button";
 import React, { useState } from "react";
 
 type Status =
@@ -65,7 +65,7 @@ export default function ContactPage() {
 
   return (
     <div>
-      <Backbutton />
+      <BackButton />
       <div className="flex flex-col items-center justify-center min-h-screen w-full">
         <div className="grid w-full border-y-2 border-primary">
           {/* Upper Section with Fixed Height */}

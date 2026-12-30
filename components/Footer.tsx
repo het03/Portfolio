@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import { motion } from "framer-motion";
 
@@ -6,9 +7,9 @@ const dynamicData = {
   socials: [
     { id: 1, name: "LinkedIn", link: "https://www.linkedin.com/in/het-gajera" },
     { id: 2, name: "GitHub", link: "https://github.com/het03" },
-    { id: 3, name: "Twitter", link: "https://twitter.com/__Het___" },
+    { id: 3, name: "X", link: "https://x.com/__Het___" },
   ],
-  footer: `© ${new Date().getFullYear()} Het Gajera`,
+  owner: "Het Gajera",
 };
 
 const foot = {
@@ -57,14 +58,21 @@ export default function Footer() {
       </div>
 
       <div className="grid grid-rows-3 h-full text-[0.45rem] md:text-[0.6rem] lg:text-[0.7rem] leading-none text-mixed">
-        <div className="flex items-end justify-end h-full"></div>
-        <a href={`mailto:${dynamicData.email}`}>
-          <div className="flex items-end justify-end h-full">
-            {dynamicData.email}
-          </div>
+        {/* Empty first row: pushes the email and copyright to the bottom */}
+        <div aria-hidden="true" />
+        <a
+          href={`mailto:${dynamicData.email}`}
+          className="flex items-end justify-end h-full"
+        >
+          {dynamicData.email}
         </a>
-        <div className="flex items-end justify-end h-full">
-          {dynamicData.footer}
+        {/* Evaluated per render, not at module load, so it never goes stale.
+            suppressHydrationWarning covers the build-vs-visit year boundary. */}
+        <div
+          className="flex items-end justify-end h-full"
+          suppressHydrationWarning
+        >
+          © {new Date().getFullYear()} {dynamicData.owner}
         </div>
       </div>
     </motion.footer>
