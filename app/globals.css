@@ -55,3 +55,13 @@
   font-size: max(1.75rem, min(var(--nav-size), var(--nav-fit)));
   line-height: 1;
 }
+
+/* Works titles are stacked one letter per line (longest title: 10 letters).
+   The width-based size (--works-size / --works-lh, set per breakpoint in
+   app/works/page.tsx) is capped so the tallest column fits in the height left
+   under the header (~15rem of chrome), so the page doesn't scroll on short
+   windows. Never below 1.25rem. */
+.works-title {
+  font-size: max(1.25rem, min(var(--works-size), calc((100dvh - 15rem) / 11)));
+  line-height: var(--works-lh);
+}

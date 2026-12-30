@@ -87,7 +87,7 @@ export default function Page() {
                       </div>
                       <div
                         aria-hidden="true"
-                        className="flex flex-col items-center justify-center font-black text-2xl md:text-4xl xl:text-5xl gap-0.5 md:gap-2"
+                        className="works-title [--works-size:1.5rem] [--works-lh:1.333] md:[--works-size:2.25rem] md:[--works-lh:1.111] xl:[--works-size:3rem] xl:[--works-lh:1] flex flex-col items-center justify-center font-black gap-0.5 md:gap-2"
                       >
                         {Array.from(project.title).map((char, charIndex) => (
                           <motion.div
