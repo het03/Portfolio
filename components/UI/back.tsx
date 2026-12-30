@@ -23,7 +23,7 @@ export default function Backbutton() {
       </Link>
       <div className="flex items-center justify-center gap-8">
         {isResumePage && (
-          <a href="/pdfs/Myres.pdf" download>
+          <a href="/pdfs/Myres.pdf" download="Het-Gajera-Resume.pdf">
             <Download />
           </a>
         )}
