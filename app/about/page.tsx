@@ -36,14 +36,14 @@ export default function Page() {
         <h1 className="sr-only">About</h1>
         <PageLabel>About</PageLabel>
         <div className="mt-auto max-w-md space-y-4 self-start font-sans text-sm leading-relaxed md:max-w-lg md:text-base md:leading-relaxed">
-          <p className="rv-wipe" style={delay(0.4)}>
+          <p className="rv-wipe" style={delay(1.3)}>
             Juggling between 9 to 5 and passion, I am an Analyst based in India.
           </p>
-          <p className="rv-wipe" style={delay(0.7)}>
+          <p className="rv-wipe" style={delay(1.5)}>
             Certainly am a designer and a developer, love making random
             impacting things and exploring new stuff.
           </p>
-          <p className="rv-wipe" style={delay(1)}>
+          <p className="rv-wipe" style={delay(1.7)}>
             Would love to connect to explore my domain and lear new stuff. Can
             reach me out on below links. <br />
             Peace.
