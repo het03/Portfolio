@@ -2,6 +2,7 @@
 import React from "react";
 import { siteConfig } from "@/lib/site";
 import { delay } from "@/lib/reveal";
+import TransitionLink from "@/components/fx/TransitionLink";
 
 const mailto = `mailto:${siteConfig.email}`;
 
@@ -19,12 +20,14 @@ export function EmailLayers() {
 export default function Header({ overMark = false }: { overMark?: boolean }) {
   return (
     <header className="flex items-center justify-between">
-      <span
-        className="rv text-xl font-black leading-none tracking-[-0.02em] text-foreground md:text-3xl"
+      <TransitionLink
+        href="/"
+        aria-label="Het, back to the cover"
+        className="rv cursor-pointer text-xl font-black leading-none tracking-[-0.02em] text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground md:text-3xl"
         style={delay(0.1)}
       >
         HET
-      </span>
+      </TransitionLink>
       {!overMark && (
         <a
           href={mailto}

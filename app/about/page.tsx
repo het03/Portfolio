@@ -40,11 +40,10 @@ export default function Page() {
             Juggling between 9 to 5 and passion, I am an Analyst based in India.
           </p>
           <p className="rv-wipe" style={delay(1.5)}>
-            Certainly am a designer and a developer, love making random
-            impacting things and exploring new stuff.
+            Certainly am a designer and a developer, love making random things and exploring new stuff.
           </p>
           <p className="rv-wipe" style={delay(1.7)}>
-            Would love to connect to explore my domain and lear new stuff. Can
+            Would love to connect to explore my domain and learn new stuff. Can
             reach me out on below links. <br />
             Peace.
           </p>
