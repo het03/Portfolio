@@ -1,57 +1,39 @@
-"use client";
+// Masthead shared by About and Work: the name and the email.
 import React from "react";
-import Link from "next/link";
-import { motion } from "framer-motion";
-import ThemeSwitcher from "./UI/theme-switcher";
+import { siteConfig } from "@/lib/site";
+import { delay } from "@/lib/reveal";
 
-const dynamicData = {
-  name: "HET GAJERA",
-  title: "Designer & Developer",
-};
+const mailto = `mailto:${siteConfig.email}`;
 
-const head = {
-  initial: (y: number) => {
-    return {
-      y: y,
-    };
-  },
-  final: {
-    y: 0,
-    transition: {
-      duration: 0.7,
-    },
-  },
-};
-
-export default function Header() {
+/** The About email: blended with whatever is behind it (.email-layer in globals.css). */
+export function EmailLayers() {
   return (
-    <motion.header
-      variants={head}
-      custom={-200}
-      initial="initial"
-      animate="final"
-      className="flex flex-row justify-between p-2 md:p-4"
-    >
-      <div>
-        <Link
-          href="/"
-          className="text-3xl md:text-4xl lg:text-5xl xl:text-5xl hover:text-transparent transition duration-200 w-fit font-black stroke"
+    <div className="email-layer rv" style={delay(0.1)}>
+      <a href={mailto} className="pointer-events-auto hidden sm:inline">
+        {siteConfig.email}
+      </a>
+    </div>
+  );
+}
+
+export default function Header({ overMark = false }: { overMark?: boolean }) {
+  return (
+    <header className="flex items-center justify-between">
+      <span
+        className="rv text-xl font-black leading-none tracking-[-0.02em] text-foreground md:text-3xl"
+        style={delay(0.1)}
+      >
+        HET
+      </span>
+      {!overMark && (
+        <a
+          href={mailto}
+          className="rv hidden font-mono text-[0.65rem] normal-case tracking-widest text-mixed sm:inline-block md:text-xs"
+          style={delay(0.1)}
         >
-          <div>{dynamicData.name.split(" ")[0]}</div>
-          <div>{dynamicData.name.split(" ")[1]}</div>
-        </Link>
-        <div className="pt-1 md:pt-2 font-normal text-xs md:text-xs lg:text-sm text-mixed">
-          {dynamicData.title}
-        </div>
-      </div>
-      <div>
-        <div className="flex items-center gap-4">
-          <div className="text-[0.5rem] md:text-[0.6rem] lg:text-xs text-primary">
-            Gujarat, India
-          </div>
-          <ThemeSwitcher />
-        </div>
-      </div>
-    </motion.header>
+          {siteConfig.email}
+        </a>
+      )}
+    </header>
   );
 }

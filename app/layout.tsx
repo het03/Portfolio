@@ -1,17 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import localfont from "next/font/local";
+import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "next-themes";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/react";
 import { siteConfig } from "@/lib/site";
-import MotionProvider from "@/components/UI/motion-provider";
+import FxSync from "@/components/fx/FxSync";
+import PageTransition from "@/components/fx/PageTransition";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: siteConfig.name,
-    template: `%s | ${siteConfig.name}`,
+    default: "Het",
+    template: "%s | Het",
   },
   description: siteConfig.description,
   keywords: [
@@ -23,7 +24,6 @@ export const metadata: Metadata = {
     "Frontend Developer",
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
-  // Default for the home page; every other page sets its own canonical.
   alternates: { canonical: "/" },
   manifest: "/site.webmanifest",
   icons: {
@@ -72,16 +72,23 @@ const DrukWide = localfont({
       style: "normal",
     },
     {
-      path: "../assets/fonts/DrukWideBold.ttf",
-      weight: "700",
-      style: "normal",
-    },
-    {
       path: "../assets/fonts/DrukWideSuper.ttf",
       weight: "900",
       style: "normal",
     },
   ],
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const sans = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-sans",
   display: "swap",
 });
 
@@ -91,16 +98,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${DrukWide.className}`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-          themes={["light", "dark"]}
-        >
-          <MotionProvider>{children}</MotionProvider>
-        </ThemeProvider>
+    <html lang="en" style={{ colorScheme: "light" }}>
+      <body
+        className={`${DrukWide.className} ${mono.variable} ${sans.variable}`}
+      >
+        <FxSync />
+        <PageTransition>{children}</PageTransition>
         <SpeedInsights />
         <Analytics />
       </body>

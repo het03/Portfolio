@@ -2,66 +2,199 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme tokens: one light, monochrome theme (space-separated HSL so hsl(var(--x) / 0.5) works). */
 @layer base {
-  /* Dark is the default, so the page is themed even before JS runs. */
-  :root,
-  .dark {
-    --primary: 0, 0%, 85%;
-    --background: 0, 0%, 7%;
-    --foreground: 0, 0%, 90%;
-    --stroke-color: hsl(0, 0%, 80%);
-    --mixed: 0, 0%, 55%;
+  :root {
+    --primary: 0 0% 22%;
+    --background: 0 0% 95%;
+    --foreground: 0 0% 6%;
+    --mixed: 0 0% 38%;
+    --hazard: 0 0% 14%;
+    --neon-cyan: 0 0% 62%;
+    --neon-warm: 0 0% 28%;
   }
 
-  .light {
-    --primary: 0, 0%, 20%;
-    --background: 0, 0%, 95%;
-    --foreground: 0, 0%, 7%;
-    --stroke-color: hsl(0, 0%, 7%);
-    --mixed: 0, 0%, 35%;
+  html,
+  body {
+    overscroll-behavior: none;
   }
 
   body {
     @apply bg-background text-foreground;
-    transition: background-color 0.5s ease, color 0.5s ease;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    transition:
+      background-color 0.5s ease,
+      color 0.5s ease;
   }
 }
 
-/* Header logo: outline-only text on hover */
-.stroke:hover {
-  color: transparent;
-  -webkit-text-stroke: 0.4px var(--stroke-color);
+.fuzz-image[data-static="on"] {
+  visibility: hidden;
 }
 
-/* Home navigation: while one item is hovered/focused, the others turn into
-   outlined text. State classes are set in components/Navigation.tsx. */
-.nav-item {
-  transition: transform 0.4s cubic-bezier(0.075, 0.82, 0.165, 1),
-    color 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+.caret {
+  animation: caret-blink 1s steps(1, end) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
 }
 
-.parent-hover .nav-item:not(.hovered) {
-  color: transparent;
-  -webkit-text-stroke-width: 1px;
-  -webkit-text-stroke-color: var(--stroke-color);
+.hud-scan {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    hsl(0 0% 0% / 0.05) 0 1px,
+    transparent 1px 3px
+  );
+}
+.hud-noise {
+  position: absolute;
+  inset: -64px;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: noise-shift 0.8s steps(4, end) infinite;
+}
+@keyframes noise-shift {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-24px, 16px);
+  }
+  50% {
+    transform: translate(18px, -30px);
+  }
+  75% {
+    transform: translate(-10px, -12px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
 }
 
-/* Home navigation size: the width-based size (--nav-size, set per breakpoint
-   in components/Navigation.tsx) is capped so the four lines always fit in the
-   height left over after the header and footer (~24rem of chrome), so the
-   home page doesn't scroll on short windows. Never below 1.75rem. */
-.nav-list {
-  --nav-fit: calc((100dvh - 24rem) / 4);
-  font-size: max(1.75rem, min(var(--nav-size), var(--nav-fit)));
+html[data-fx="off"] .datamosh-field,
+html[data-fx="off"] .hud-scan,
+html[data-fx="off"] .hud-noise,
+html[data-fx="off"] .mosh-canvas {
+  display: none;
+}
+html[data-fx="off"] .caret {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-fx="on"]) .datamosh-field,
+  html:not([data-fx="on"]) .hud-noise,
+  html:not([data-fx="on"]) .mosh-canvas {
+    display: none;
+  }
+  html:not([data-fx="on"]) .caret {
+    animation: none;
+  }
+}
+
+.mosh-screen[data-active] {
+  -webkit-backdrop-filter: url(#mosh-screen);
+  backdrop-filter: url(#mosh-screen);
+}
+.mosh-transition:not([data-active]) {
+  display: none;
+}
+
+.rv {
+  animation: rv-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) both;
+}
+.rv-wipe {
+  animation: rv-wipe 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s) both;
+}
+@keyframes rv-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes rv-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+html[data-fx="off"] .rv,
+html[data-fx="off"] .rv-wipe {
+  animation: none !important;
+}
+/* While capturing the new page, jump reveals to their end state. */
+html.capturing .rv,
+html.capturing .rv-wipe {
+  animation-duration: 0.001s !important;
+  animation-delay: 0s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-fx="on"]) .rv,
+  html:not([data-fx="on"]) .rv-wipe {
+    animation: none;
+  }
+}
+
+.sortname {
+  font-size: min(24vw, 52dvh);
   line-height: 1;
+  letter-spacing: -0.02em;
+}
+.sortname__canvas {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+}
+.sortname[data-ready] .sortname__canvas {
+  display: block;
+}
+.sortname[data-ready] .sortname__text {
+  color: transparent;
 }
 
-/* Works titles are stacked one letter per line (longest title: 10 letters).
-   The width-based size (--works-size / --works-lh, set per breakpoint in
-   app/works/page.tsx) is capped so the tallest column fits in the height left
-   under the header (~15rem of chrome), so the page doesn't scroll on short
-   windows. Never below 1.25rem. */
-.works-title {
-  font-size: max(1.25rem, min(var(--works-size), calc((100dvh - 15rem) / 11)));
-  line-height: var(--works-lh);
+:root {
+  --page-x: 1.5rem;
+  --page-y: 1.75rem;
+  --mark-right: -18dvh;
+  --mark-top: -17dvh;
+  --mark-h: 105dvh;
+}
+.page-frame {
+  padding: var(--page-y) var(--page-x);
+}
+.email-layer {
+  position: absolute;
+  z-index: 40; /* above the datamosh field (z-30) */
+  inset: 0 0 auto 0;
+  display: flex;
+  height: calc(var(--page-y) + 1.875rem); /* top padding + the header row */
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--page-y) var(--page-x) 0;
+  pointer-events: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: #a2a2a2;
+  mix-blend-mode: exclusion;
+}
+@media (min-width: 768px) {
+  :root {
+    --page-x: 2.5rem;
+  }
+  .email-layer {
+    font-size: 0.75rem;
+  }
 }

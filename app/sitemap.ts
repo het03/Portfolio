@@ -1,3 +1,4 @@
+// sitemap.xml, built from the page list in lib/pages.ts.
 import type { MetadataRoute } from "next";
 import { routes, siteConfig } from "@/lib/site";
 

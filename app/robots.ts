@@ -1,3 +1,4 @@
+// robots.txt: allow everything and point to the sitemap.
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site";
 

@@ -7,6 +7,10 @@ const nextConfig = {
   },
   // Don't advertise the framework in the `X-Powered-By` header
   poweredByHeader: false,
+  // The Work page used to live at /works.
+  async redirects() {
+    return [{ source: "/works", destination: "/work", permanent: true }];
+  },
   async headers() {
     return [
       {

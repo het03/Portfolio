@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import BackButton from "@/components/UI/back-button";
-import Link from "next/link";
+import FuzzMark from "@/components/fx/FuzzMark";
+import PageShell from "@/components/PageShell";
+import PageLabel from "@/components/PageLabel";
+import { delay } from "@/lib/reveal";
+import { siteConfig } from "@/lib/site";
 import React from "react";
 
 export const metadata: Metadata = {
@@ -12,34 +15,62 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="min-h-dvh flex flex-col">
-      <BackButton />
-      <div className="flex-grow flex flex-col justify-center items-center px-6 md:px-16 lg:px-32 xl:px-64 2xl:px-72">
-        <h1 className="w-full text-center text-2xl md:text-4xl py-6 md:py-8 2xl:text-5xl 2xl:py-10">
-          I&apos;m{" "}
-          <span className="font-black 2xl:m-2">
-            <i>Het</i>
-          </span>
-        </h1>
-        <p className="text-justify align-middle break-words hyphens-auto leading-relaxed text-sm md:text-xl md:leading-loose 2xl:text-2xl 2xl:m-4 2xl:leading-loose font-normal">
-          A{" "}
-          <span className="font-black">
-            <i>Software Engineer</i>
-          </span>{" "}
-          with a passion for front-end web development. I bring a wealth of
-          enthusiasm and expertise to every project I undertake. With a keen eye
-          for detail and a knack for problem-solving, I specialize in leveraging
-          front-end technologies to create intuitive and visually stunning user
-          interfaces.
-        </p>
-        <div className="flex flex-col items-center py-6 gap-3 justify-center md:py-8 md:text-lg 2xl:py-10 2xl:text-2xl 2xl:gap-6">
-          <div>Feel free to connect!</div>
-          <Link href="/contact" className="relative group">
-            <span className="relative z-10">Contact</span>
-            <span className="absolute left-0 bottom-0 w-full h-[2px] bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 group-hover:origin-right"></span>
-          </Link>
-        </div>
+    <PageShell overMark>
+      {/* decorative; behind the text so the email can blend with it */}
+      <div
+        className="pointer-events-none absolute -z-10 right-[var(--mark-right)] top-[var(--mark-top)] opacity-[0.1] md:opacity-100"
+        aria-hidden="true"
+      >
+        <FuzzMark
+          src="/mark.svg"
+          alt=""
+          width={146}
+          height={164}
+          unoptimized
+          priority
+          className="rv h-[var(--mark-h)] w-auto max-w-none"
+          style={delay(0.2)}
+        />
       </div>
-    </div>
+      <article className="relative flex w-full flex-grow flex-col">
+        <h1 className="sr-only">About</h1>
+        <PageLabel>About</PageLabel>
+        <div className="mt-auto max-w-md space-y-4 self-start font-sans text-sm leading-relaxed md:max-w-lg md:text-base md:leading-relaxed">
+          <p className="rv-wipe" style={delay(0.4)}>
+            Juggling between 9 to 5 and passion, I am an Analyst based in India.
+          </p>
+          <p className="rv-wipe" style={delay(0.7)}>
+            Certainly am a designer and a developer, love making random
+            impacting things and exploring new stuff.
+          </p>
+          <p className="rv-wipe" style={delay(1)}>
+            Would love to connect to explore my domain and lear new stuff. Can
+            reach me out on below links. <br />
+            Peace.
+          </p>
+          <ul
+            className="rv flex gap-6 pt-2 font-mono text-xs uppercase tracking-widest"
+            style={delay(1.3)}
+          >
+            {[
+              { title: "GitHub", href: siteConfig.github },
+              { title: "LinkedIn", href: siteConfig.linkedin },
+            ].map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${link.title} (opens in a new tab)`}
+                  className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hazard"
+                >
+                  {link.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    </PageShell>
   );
 }
